@@ -1,0 +1,243 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .wizard-container { font-family: 'Inter', sans-serif !important; padding: 20px 15px; color: #333; text-align: center; }
+    .wiz-header { margin-bottom: 25px; }
+    .wiz-header h2 { margin: 0; font-size: 1.4rem; font-weight: 800; background: linear-gradient(to right, #007AFF, #00d4ff); -webkit-background-clip: text; color: transparent; }
+    .wiz-header p { margin: 5px 0 0; font-size: 0.85rem; color: #888; }
+
+    .step-section { display: none; animation: fadeIn 0.4s ease; }
+    .step-section.active { display: block; }
+
+    .question-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 15px; color: #444; }
+
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+    .choice-card {
+        background: white; border: 2px solid transparent; border-radius: 16px; padding: 20px 10px;
+        cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    .choice-card:active { transform: scale(0.95); }
+    .choice-card i { font-size: 2rem; margin-bottom: 10px; color: #007AFF; }
+    .choice-card .c-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; }
+    .choice-card .c-desc { font-size: 0.7rem; color: #888; line-height: 1.2; }
+
+    .btn-next {
+        background: #1d1d1d; color: white; border: none; padding: 16px; border-radius: 16px;
+        font-size: 1rem; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s;
+    }
+    .btn-next:active { transform: scale(0.96); }
+
+    /* Result View */
+    .result-box { background: #f0f8ff; border: 2px solid #bce0ff; padding: 20px; border-radius: 16px; margin-bottom: 20px; text-align: left; }
+    .res-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #cce7ff; }
+    .res-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .res-label { font-size: 0.85rem; color: #555; font-weight: 600; }
+    .res-val { font-size: 1.5rem; font-weight: 800; color: #007AFF; }
+
+    select.zone-select { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #ddd; font-size: 1rem; font-weight: 600; outline: none; margin-bottom: 20px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<div class="glass-card wizard-container">
+    <div class="wiz-header">
+        <h2>Smart Care Wizard</h2>
+        <p>ผู้ช่วยคำนวณสูตรน้ำและปุ๋ยแบบมือโปร</p>
+    </div>
+
+    <div id="step-1" class="step-section active">
+        <div class="question-title">1. คุณกำลังปลูกอะไรอยู่?</div>
+        <div class="choice-grid">
+            <div class="choice-card" onclick="Wiz.select(1, 'veggie', 60)">
+                <i class="fa-solid fa-leaf" style="color: #4CAF50;"></i>
+                <div class="c-title">ผักกินใบ / สลัด</div>
+                <div class="c-desc">ชอบน้ำเยอะ ดินชื้นสม่ำเสมอ</div>
+            </div>
+            <div class="choice-card" onclick="Wiz.select(1, 'flower', 45)">
+                <i class="fa-solid fa-seedling" style="color: #E040FB;"></i>
+                <div class="c-title">ไม้ดอก / ไม้ประดับ</div>
+                <div class="c-desc">ต้องการความชื้นปานกลาง</div>
+            </div>
+            <div class="choice-card" onclick="Wiz.select(1, 'herb', 50)">
+                <i class="fa-solid fa-cannabis" style="color: #388E3C;"></i>
+                <div class="c-title">สมุนไพร / 420</div>
+                <div class="c-desc">ต้องการความแม่นยำสูง</div>
+            </div>
+            <div class="choice-card" onclick="Wiz.select(1, 'cactus', 15)">
+                <i class="fa-solid fa-sun" style="color: #FF9800;"></i>
+                <div class="c-title">กระบองเพชร</div>
+                <div class="c-desc">ทนแล้ง รดเมื่อดินแห้งสนิท</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="step-2" class="step-section">
+        <div class="question-title">2. ต้นไม้อยู่ในช่วงวัยไหน?</div>
+        <div class="choice-grid" style="grid-template-columns: 1fr;">
+            <div class="choice-card" style="display:flex; align-items:center; text-align:left; gap:15px;" onclick="Wiz.select(2, 'baby', 1.2, 0.5)">
+                <i class="fa-solid fa-baby" style="font-size:1.5rem; margin:0;"></i>
+                <div><div class="c-title">เพิ่งลงดิน / ต้นกล้า</div><div class="c-desc">ต้องการความชื้นสูง แต่ปริมาณน้ำ/ปุ๋ยน้อย</div></div>
+            </div>
+            <div class="choice-card" style="display:flex; align-items:center; text-align:left; gap:15px;" onclick="Wiz.select(2, 'grow', 1.0, 1.0)">
+                <i class="fa-solid fa-arrow-trend-up" style="font-size:1.5rem; margin:0;"></i>
+                <div><div class="c-title">กำลังเติบโต (ทำใบ)</div><div class="c-desc">ใช้น้ำและปุ๋ยในระดับมาตรฐาน</div></div>
+            </div>
+            <div class="choice-card" style="display:flex; align-items:center; text-align:left; gap:15px;" onclick="Wiz.select(2, 'bloom', 0.8, 1.5)">
+                <i class="fa-solid fa-fan" style="font-size:1.5rem; margin:0;"></i>
+                <div><div class="c-title">ทำดอก / ออกผล</div><div class="c-desc">ลดความชื้นดินเพื่อกระตุ้นดอก แต่เน้นจ่ายปุ๋ยนานขึ้น</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="step-3" class="step-section">
+        <div class="question-title">3. ขนาดกระถางหรือพื้นที่ปลูก?</div>
+        <div class="choice-grid">
+            <div class="choice-card" onclick="Wiz.select(3, 'small', 5)">
+                <i class="fa-solid fa-box" style="font-size:1.2rem;"></i><div class="c-title">เล็ก</div><div class="c-desc">กระถาง 2-5 นิ้ว</div>
+            </div>
+            <div class="choice-card" onclick="Wiz.select(3, 'med', 15)">
+                <i class="fa-solid fa-box" style="font-size:1.8rem;"></i><div class="c-title">กลาง</div><div class="c-desc">กระถาง 6-10 นิ้ว</div>
+            </div>
+            <div class="choice-card" onclick="Wiz.select(3, 'large', 30)" style="grid-column: 1 / -1;">
+                <i class="fa-solid fa-box-open" style="font-size:2.5rem;"></i><div class="c-title">ใหญ่ / ลงแปลง</div><div class="c-desc">กระถาง 12 นิ้วขึ้นไป หรือแปลงดิน</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="step-loading" class="step-section">
+        <div style="padding: 40px 0;">
+            <div class="dia-ai-orb"></div>
+            <div class="dia-rainbow-text" style="font-size: 1.1rem;">Expert System กำลังคำนวณ...</div>
+            <div style="font-size:0.8rem; color:#888; margin-top:10px;">ผสมผสานพารามิเตอร์สายพันธุ์และขนาด...</div>
+        </div>
+    </div>
+
+    <div id="step-result" class="step-section">
+        <div class="question-title">วิเคราะห์เสร็จสมบูรณ์! 🎯</div>
+        <div class="result-box">
+            <div class="res-row">
+                <div class="res-label"><i class="fa-solid fa-droplet" style="color:#007AFF;"></i> ควรรักษาความชื้นที่</div>
+                <div class="res-val" id="res-th">0%</div>
+            </div>
+            <div class="res-row">
+                <div class="res-label"><i class="fa-solid fa-stopwatch" style="color:#FF9500;"></i> ระยะเวลาจ่ายน้ำ/ปุ๋ย</div>
+                <div class="res-val" id="res-dur" style="color:#FF9500;">0 วิ</div>
+            </div>
+            <div style="font-size:0.75rem; color:#888; text-align:center; margin-top:10px;">
+                *คำนวณจากความต้องการพื้นฐาน เหมาะสมกับระบบจ่ายปุ๋ยอัตโนมัติ
+            </div>
+        </div>
+
+        <select id="zone-target" class="zone-select">
+            <option value="0">ส่งการตั้งค่าไปที่: โซน 1</option>
+            <option value="1">ส่งการตั้งค่าไปที่: โซน 2</option>
+            <option value="2">ส่งการตั้งค่าไปที่: โซน 3</option>
+            <option value="3">ส่งการตั้งค่าไปที่: โซน 4</option>
+        </select>
+
+        <button id="btn-apply" class="btn-next" style="background: linear-gradient(135deg, #007AFF, #00d4ff);" onclick="Wiz.apply()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> เริ่มใช้สูตรนี้ทันที
+        </button>
+    </div>
+</div>
+
+<script type="module">
+    import { RosemarySDK } from './js/sdk.js';
+
+    window.Wiz = {
+        data: {
+            baseTh: 0,
+            thMod: 1.0,
+            durMod: 1.0,
+            baseDur: 0
+        },
+        finalTh: 0,
+        finalDur: 0,
+
+        select(step, id, val1, val2 = null) {
+            // เก็บค่า
+            if (step === 1) this.data.baseTh = val1;
+            if (step === 2) { this.data.thMod = val1; this.data.durMod = val2; }
+            if (step === 3) this.data.baseDur = val1;
+
+            // เปลี่ยนหน้า
+            document.querySelectorAll('.step-section').forEach(el => el.classList.remove('active'));
+            
+            if (step < 3) {
+                document.getElementById(`step-${step+1}`).classList.add('active');
+            } else {
+                this.calculateAndShow();
+            }
+        },
+
+        calculateAndShow() {
+            document.getElementById('step-loading').classList.add('active');
+            
+            // Logic การคำนวณแบบเซียน
+            // 1. ความชื้น = ค่าพื้นฐานของพืช * ตัวคูณช่วงวัย (ห้ามเกิน 90%)
+            let th = Math.round(this.data.baseTh * this.data.thMod);
+            this.finalTh = Math.min(th, 90); 
+
+            // 2. ระยะเวลาปั๊ม = ขนาดกระถาง * ตัวคูณช่วงวัย
+            let dur = Math.round(this.data.baseDur * this.data.durMod);
+            this.finalDur = Math.max(dur, 1); // อย่างน้อย 1 วิ
+
+            setTimeout(() => {
+                document.getElementById('step-loading').classList.remove('active');
+                document.getElementById('step-result').classList.add('active');
+                
+                document.getElementById('res-th').innerText = this.finalTh + "%";
+                document.getElementById('res-dur').innerText = this.finalDur + " วิ";
+            }, 2000); // แกล้งโหลด 2 วิให้ดูขลังๆ
+        },
+
+        async apply() {
+            const btn = document.getElementById('btn-apply');
+            const zoneIndex = parseInt(document.getElementById('zone-target').value);
+            
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> กำลังอัปเดตระบบ...';
+            btn.disabled = true;
+
+            try {
+                const sysInfo = await RosemarySDK.getSystemInfo();
+                const plants = sysInfo.plants || [];
+                const targetPlant = plants.find(p => p.originalIndex === zoneIndex);
+
+                if (targetPlant) {
+                    const success = await RosemarySDK.updatePlantConfig(targetPlant.id, {
+                        threshold: this.finalTh,
+                        duration: this.finalDur
+                    });
+
+                    if (success) {
+                        btn.style.background = "#4CAF50";
+                        btn.innerHTML = '<i class="fa-solid fa-check"></i> เสร็จสมบูรณ์!';
+                        if(window.showToast) window.showToast(`บันทึกสูตรอัจฉริยะลงโซน ${zoneIndex + 1} แล้ว`);
+                        if(window.loadData) window.loadData();
+                        
+                        // รีเซ็ตกลับหน้าแรกหลังจากเสร็จ
+                        setTimeout(() => {
+                            document.querySelectorAll('.step-section').forEach(el => el.classList.remove('active'));
+                            document.getElementById('step-1').classList.add('active');
+                            btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> เริ่มใช้สูตรนี้ทันที';
+                            btn.style.background = "linear-gradient(135deg, #007AFF, #00d4ff)";
+                            btn.disabled = false;
+                        }, 2500);
+                        return;
+                    }
+                } else {
+                    alert("ไม่พบต้นไม้ในโซนที่เลือก โปรดเพิ่มต้นไม้ในหน้าแรกก่อน");
+                }
+            } catch(e) {
+                console.error(e);
+                alert("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+            }
+
+            btn.innerHTML = 'ลองใหม่อีกครั้ง';
+            btn.style.background = "#FF3B30";
+            btn.disabled = false;
+        }
+    };
+</script>
